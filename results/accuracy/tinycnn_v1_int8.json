@@ -1,0 +1,10 @@
+{
+  "fp32_accuracy": 0.9792,
+  "int8_accuracy": 0.9793,
+  "loss_percentage_points": -0.01,
+  "correct": 9793,
+  "total": 10000,
+  "calibration_size": 5000,
+  "vectors_sha256": "fcbe59a3775568ea3b7d91b0a417e9c9e2d1175f9a1b9c935d071bca8c09343a",
+  "manifest_sha256": "7695ea6f855114c353c89ce980181b7ca7056f344dae4dbdda93a66b75045b6f"
+}

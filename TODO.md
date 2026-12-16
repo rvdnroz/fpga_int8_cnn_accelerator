@@ -1,6 +1,6 @@
 # INT8 CNN hızlandırıcısı için yapılacaklar
 
-**IP0 tamamlandı. IP1 için kullanıcı onayı bekleniyor.** [Proje planına](PROJECT_PLAN.md) göre V1 ve V2 zorunlu.
+**IP3 tamamlandı. Sıradaki paket IP4.** [Proje planına](PROJECT_PLAN.md) göre V1 ve V2 zorunlu.
 
 Her paket sonunda değişen dosyaları, komutları, test sonuçlarını, kararları ve açık sorunları `docs/development_log.md` içinde kaydet. Kabul koşullarını kontrol et ve küçük bir commit öner. Testler geçmeden sonraki donanım entegrasyonuna geçme.
 
@@ -19,22 +19,22 @@ Her paket sonunda değişen dosyaları, komutları, test sonuçlarını, kararla
 
 ### IP1 · FP32 TinyCNN
 
-- [ ] MNIST eğitim verisinden sabit tohumla doğrulama kümesi ayır. Resmî test kümesini model seçiminden ayrı tut.
-- [ ] TinyCNN’i eğit. Eğitim ayarlarını, rastgelelik tohumunu ve model ağırlıklarını kaydet.
-- [ ] Doğrulama ve test doğruluğunu raporla. Test hedefi en az %95. Sapma varsa nedenini açıkla.
+- [x] MNIST eğitim verisinden sabit tohumla doğrulama kümesi ayır. Resmî test kümesini model seçiminden ayrı tut.
+- [x] TinyCNN’i eğit. Eğitim ayarlarını, rastgelelik tohumunu ve model ağırlıklarını kaydet.
+- [x] Doğrulama ve test doğruluğunu raporla. Test hedefi en az %95. Sapma varsa nedenini açıkla.
 
 ### IP2 · INT8 nicemleme ve Python referansı
 
-- [ ] Eğitim sonrası nicemlemeyi (PTQ) uygula. Kalibrasyonda yalnızca eğitim veya doğrulama verisini kullan.
-- [ ] Tamsayı referansını yaz. Sıfır tensörü, taşma, yarım değerlerde sıfırdan uzağa yuvarlama, kaydırma ve doyum sınırlarını elle hesaplanmış örneklerle test et.
-- [ ] Ağırlıkları, bias değerlerini, ölçekleri ve M/S parametrelerini dışa aktar. Manifesti, sağlama toplamlarını, veri sırasını ve geri okumayı doğrula.
-- [ ] INT8 test doğruluğunu FP32 ile karşılaştır. Kayıp 2 yüzde puanını aşarsa nedenini incele ve gerekirse kalibrasyonu veya eğitimi iyileştir.
-- [ ] Mümkünse sınıf dengeli en az 100 sabit görüntü için ara tensörleri, 10 logit değerini ve sınıfı referans olarak kaydet.
+- [x] Eğitim sonrası nicemlemeyi (PTQ) uygula. Kalibrasyonda yalnızca eğitim veya doğrulama verisini kullan.
+- [x] Tamsayı referansını yaz. Sıfır tensörü, taşma, yarım değerlerde sıfırdan uzağa yuvarlama, kaydırma ve doyum sınırlarını elle hesaplanmış örneklerle test et.
+- [x] Ağırlıkları, bias değerlerini, ölçekleri ve M/S parametrelerini dışa aktar. Manifesti, sağlama toplamlarını, veri sırasını ve geri okumayı doğrula.
+- [x] INT8 test doğruluğunu FP32 ile karşılaştır. Kayıp 2 yüzde puanını aşarsa nedenini incele ve gerekirse kalibrasyonu veya eğitimi iyileştir.
+- [x] Mümkünse sınıf dengeli en az 100 sabit görüntü için ara tensörleri, 10 logit değerini ve sınıfı referans olarak kaydet.
 
 ### IP3 · MAC ve yeniden nicemleme
 
-- [ ] Verilog-2001 ile işaretli INT8 çarpma, INT32 biriktirme ve INT64 ara çarpımlı yeniden nicemleme modüllerini yaz.
-- [ ] −128 dahil uç değerleri, bias’ın bir kez eklenmesini, sıfırlamayı, beklemeyi, yuvarlamayı ve doyumu test et.
+- [x] Verilog-2001 ile işaretli INT8 çarpma, INT32 biriktirme ve INT64 ara çarpımlı yeniden nicemleme modüllerini yaz.
+- [x] −128 dahil uç değerleri, bias’ın bir kez eklenmesini, sıfırlamayı, beklemeyi, yuvarlamayı ve doyumu test et.
 
 ### IP4 · Evrişim
 

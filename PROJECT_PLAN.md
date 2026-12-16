@@ -56,7 +56,7 @@ Ağırlıklar 2.324 byte, INT32 bias 88 byte. Quantization metadata ayrıca sakl
 - MNIST resmi eğitim/test ayrımı korunur. Eğitim kümesinden sabit seed ile validation ayrılır; test kümesi model ayarlamak için kullanılmaz.
 - FP32 eğitimde cross-entropy ve Adam başlangıç tercihleridir; seed, öğrenme oranı, epoch, batch size ve checkpoint kaydedilir.
 - Normalize edilmemiş piksel [0,1] dönüşümü başlangıç tercihi; host ve Python referansı aynı dönüşümü uygulamalı.
-- FP32 test accuracy hedefi ≥ %95; INT8 kaybı ≤ 2 yüzde puanı hedeflenir. Bunlar henüz ölçülmüş sonuçlar değildir.
+- FP32 test accuracy hedefi ≥ %95; INT8 kaybı ≤ 2 yüzde puanı hedeflenir. FP32 ve INT8 sonuçları takip tablosunda kayıtlıdır.
 - PTQ ilk yöntemdir. Hedef sağlanamazsa kalibrasyon, model eğitimi veya QAT değerlendirilebilir. Test kümesine göre kalibrasyon yapılmaz.
 
 ## 5. Matematiksel ve sayısal sözleşme
@@ -282,9 +282,9 @@ Her iş paketinin sonunda test sonucu, değişen dosyalar, kararlar ve açık so
 | IP | İş | Teslimat / geçiş kriteri | Durum |
 |---|---|---|---|
 | IP0 | Repo, ortam, teknik sözleşmeler | Repo iskeleti, README, config, ortam smoke test | Tamamlandı |
-| IP1 | FP32 TinyCNN | Eğitim, checkpoint, validation/test metrikleri, seed | Bekliyor |
-| IP2 | INT8 PTQ ve integer referans | Katman bazlı golden output, manifest, accuracy farkı | Bekliyor |
-| IP3 | MAC ve requantization | Signed, rounding, saturation, reset/stall testleri | Bekliyor |
+| IP1 | FP32 TinyCNN | Eğitim, checkpoint, validation/test metrikleri, seed | Tamamlandı |
+| IP2 | INT8 PTQ ve integer referans | Katman bazlı golden output, manifest, accuracy farkı | Tamamlandı |
+| IP3 | MAC ve requantization | Signed, rounding, saturation, reset/stall testleri | Tamamlandı |
 | IP4 | Conv engine | 1 ve çok kanallı convolution, adres ve sınır testleri | Bekliyor |
 | IP5 | ReLU, Pooling, bellek | Odd dimension, BSRAM davranışı, bank testleri | Bekliyor |
 | IP6 | Dense ve argmax | Logits doğrulama, eşitlik testi | Bekliyor |
@@ -357,12 +357,12 @@ Rastgele testler sabit seed ile yeniden üretilebilir olmalı. Küçük elle hes
 
 | Alan | Mevcut durum |
 |---|---|
-| Son tamamlanan IP | IP0 |
-| Aktif IP | IP1 onayı bekleniyor |
+| Son tamamlanan IP | IP3 |
+| Aktif IP | IP4 bekliyor |
 | Son doğrulanan platform | Henüz yok |
-| FP32 accuracy | Ölçülmedi |
-| INT8 accuracy | Ölçülmedi |
-| RTL mismatch | Ölçülmedi |
+| FP32 accuracy | %97,92 (MNIST test) |
+| INT8 accuracy | %97,93 (MNIST test) |
+| RTL mismatch | IP3 birim testlerinde 0 / 77.079, tam ağ ölçülmedi |
 | Fiziksel mismatch | Ölçülmedi |
 | LUT / FF / BSRAM / DSP | Ölçülmedi |
 | Core latency / throughput | Ölçülmedi |

@@ -1,0 +1,130 @@
+{
+  "model": "tinycnn_v1",
+  "fp32_sha256": "26f9feecbb24a9eaa504cba9aa40f3cf1613ab31c8c02e76c377e74d0ee3e2f0",
+  "zero_point": 0,
+  "activation_layout": "CHW",
+  "byte_order": "little",
+  "calibration": "MNIST validation",
+  "M_range": [
+    1,
+    2147483647
+  ],
+  "S_range": [
+    0,
+    62
+  ],
+  "layers": {
+    "conv1": {
+      "input_scale": 0.007874015748031496,
+      "weight_scale": 0.010887472648320235,
+      "bias_scale": 8.572813108913571e-05,
+      "output_scale": 0.030409715307040477,
+      "accumulator_bound": 147904,
+      "M": 1549818471,
+      "S": 39,
+      "ratio": 0.002819103376126901,
+      "absolute_error": 4.1740048917215944e-14
+    },
+    "conv2": {
+      "input_scale": 0.030409715307040477,
+      "weight_scale": 0.008760135943495383,
+      "bias_scale": 0.000266393240092667,
+      "output_scale": 0.07702895787757212,
+      "accumulator_bound": 581789,
+      "M": 1901249044,
+      "S": 39,
+      "ratio": 0.0034583518644516224,
+      "absolute_error": 8.60674378988513e-14
+    },
+    "fc": {
+      "input_scale": 0.07702895787757212,
+      "weight_scale": 0.008020390675762507,
+      "bias_scale": 0.0006178023355249823,
+      "output_scale": 0.0006178023355249823,
+      "accumulator_bound": 3226128
+    }
+  },
+  "tensors": {
+    "conv1_weight": {
+      "offset": 0,
+      "length": 36,
+      "shape": [
+        4,
+        1,
+        3,
+        3
+      ],
+      "dtype": "|i1",
+      "layout": "OIHW",
+      "sha256": "8e5e1690b8c0a030a6c05e2f507d3b1691c0cb9b58e8c6c71f719e3c47eb1129",
+      "mem_length": 108,
+      "mem_sha256": "ea7cd9c065a26ce12a5a41e3ad8df323d08ada86ca30d875ccb6b2b8a63030fd"
+    },
+    "conv1_bias": {
+      "offset": 36,
+      "length": 16,
+      "shape": [
+        4
+      ],
+      "dtype": "<i4",
+      "layout": "O",
+      "sha256": "044d2f0bde9078d1501cbde1c4c5abddc7d6210f2ccb6f908e12c15fca65c9d3",
+      "mem_length": 36,
+      "mem_sha256": "2a5178e6d041cec0e5e43d0eb5093fc8fc0fffc6ee470f264bb53d8b48ecab70"
+    },
+    "conv2_weight": {
+      "offset": 52,
+      "length": 288,
+      "shape": [
+        8,
+        4,
+        3,
+        3
+      ],
+      "dtype": "|i1",
+      "layout": "OIHW",
+      "sha256": "fdc1abb0879b9d1d8ea0ec058fbb3a2fc16fb4539c9d109852f1bb1777c47013",
+      "mem_length": 864,
+      "mem_sha256": "a0299a73a8a4792f49676ad4c1ffb320a758aeb51fb11bc1de1ace7643223e6c"
+    },
+    "conv2_bias": {
+      "offset": 340,
+      "length": 32,
+      "shape": [
+        8
+      ],
+      "dtype": "<i4",
+      "layout": "O",
+      "sha256": "4a9aa5f886923edcffb4bdf86dd02ac8873c89e63ce0335a6e5c1640f5b61b6c",
+      "mem_length": 72,
+      "mem_sha256": "30ff454bc8b761e9e228a58d8c94471b2f3b87940a8f9b41df2e5ab2f86de744"
+    },
+    "fc_weight": {
+      "offset": 372,
+      "length": 2000,
+      "shape": [
+        10,
+        200
+      ],
+      "dtype": "|i1",
+      "layout": "OI",
+      "sha256": "0aa216965a3225359c895645518bfd20bea018f31d5449b765b8d3ff2e8f3cac",
+      "mem_length": 6000,
+      "mem_sha256": "7e5c81dd590f4a8ecb691f3687a49877a201bc90bcdafe9a4f0510b001dc33a7"
+    },
+    "fc_bias": {
+      "offset": 2372,
+      "length": 40,
+      "shape": [
+        10
+      ],
+      "dtype": "<i4",
+      "layout": "O",
+      "sha256": "56aada44563b243e8b15102e92a90194ea66331cfa17bd33bfab22adc4a92b19",
+      "mem_length": 90,
+      "mem_sha256": "4148f2101f01acc36f142f36068a97cb9d6a451089ee80f396cb4ad35d704882"
+    }
+  },
+  "length": 2412,
+  "sha256": "4d8d696851d48dd01fd6356e4bd594bb7cecb39fb4e8d3d2dd53729357b7c776"
+}

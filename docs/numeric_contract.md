@@ -1,5 +1,17 @@
 ## 5. Matematiksel ve sayısal sözleşme
 
+### IP3 çevrim sözleşmesi
+
+`mac_unit` yükselen kenarda sırasıyla senkron aktif yüksek reset,
+clear, enable önceliğini kullanır. Reset toplamı sıfırlar. Her nokta
+çarpımından önce clear bir çevrim bias yükler ve o kenarda çarpım alınmaz.
+Sonraki enable darbeleri birer çarpım ekler. Diğer çevrimlerde toplam korunur.
+INT32 taşmasını model dışa aktarımı önler.
+
+`requantize` birleşimsel çalışır. acc, multiplier ve shift girişleri
+geçerliyken signed INT8 q ve ReLU uygulanmış relu_q birlikte geçerlidir.
+Girişleri sabit tutma sorumluluğu çağıran denetleyicidedir.
+
 ### 5.1 Convolution ve MAC
 
 ```text

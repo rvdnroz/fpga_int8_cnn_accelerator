@@ -1,0 +1,2 @@
+model_artifacts/int8/*.mem text eol=lf
+model_artifacts/int8/manifest.json text eol=lf
