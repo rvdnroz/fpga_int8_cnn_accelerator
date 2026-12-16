@@ -1,0 +1,7 @@
+{
+  "input_chw": [1, 28, 28],
+  "conv_channels": [4, 8],
+  "conv": {"kernel_size": 3, "stride": 1, "padding": 0},
+  "pool": {"kernel_size": 2, "stride": 2, "ceil_mode": false},
+  "classes": 10
+}

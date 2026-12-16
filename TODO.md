@@ -1,6 +1,6 @@
 # INT8 CNN hızlandırıcısı için yapılacaklar
 
-**Aktif paket IP0.** [Proje planına](PROJECT_PLAN.md) göre V1 ve V2 zorunlu. Henüz hiçbir iş paketi tamamlanmadı.
+**IP0 tamamlandı. IP1 için kullanıcı onayı bekleniyor.** [Proje planına](PROJECT_PLAN.md) göre V1 ve V2 zorunlu.
 
 Her paket sonunda değişen dosyaları, komutları, test sonuçlarını, kararları ve açık sorunları `docs/development_log.md` içinde kaydet. Kabul koşullarını kontrol et ve küçük bir commit öner. Testler geçmeden sonraki donanım entegrasyonuna geçme.
 
@@ -9,13 +9,13 @@ Her paket sonunda değişen dosyaları, komutları, test sonuçlarını, kararla
 ### IP0 · Proje ve ortam kurulumu
 
 - [x] Ana planı kök dizine `PROJECT_PLAN.md` olarak yerleştir.
-- [ ] Yerel Git deposunu başlat.
-- [ ] Planın 9. bölümündeki klasörleri, README ve .gitignore dosyalarını oluştur. README’ye MNIST kaynağını ve lisans bilgisini ekle.
-- [ ] Python 3.11 veya 3.12 ile sanal ortam oluştur. NumPy, PyTorch, torchvision, pytest ve pyserial kurulumlarını içe aktarma testiyle doğrula. Sürümleri requirements.txt içinde sabitle.
-- [ ] Python, Gowin ve simülatör sürümlerini kaydet. XSim veya Icarus Verilog ile basit bir RTL simülasyonu çalıştır.
-- [ ] TinyCNN ve Tang Nano 9K yapılandırmalarını oluştur. Katman boyutlarını, 2.324 ağırlığı, 22 bias değerini ve 61.184 MAC işlemini otomatik testle doğrula.
-- [ ] Sayısal kuralları ve UART taslağını `docs/numeric_contract.md` ile `docs/uart_protocol.md` dosyalarına aktar.
-- [ ] IP0 sonuçlarını gözden geçir, teslimatları commit et ve IP1 için kullanıcı onayını bekle.
+- [x] Yerel Git deposunu başlat.
+- [x] Planın 9. bölümündeki klasörleri, README ve .gitignore dosyalarını oluştur. README’ye MNIST kaynağını ve lisans bilgisini ekle.
+- [x] Python 3.11 veya 3.12 ile `.venv` sanal ortamını oluştur. NumPy, PyTorch, torchvision, pytest ve pyserial kurulumlarını içe aktarma testiyle doğrula. Sürümleri requirements.txt içinde sabitle.
+- [x] Python, Gowin ve simülatör sürümlerini kaydet. XSim veya Icarus Verilog ile basit bir RTL simülasyonu çalıştır.
+- [x] TinyCNN ve Tang Nano 9K yapılandırmalarını oluştur. Katman boyutlarını, 2.324 ağırlığı, 22 bias değerini ve 61.184 MAC işlemini otomatik testle doğrula.
+- [x] Sayısal kuralları ve UART taslağını `docs/numeric_contract.md` ile `docs/uart_protocol.md` dosyalarına aktar.
+- [x] IP0 sonuçlarını gözden geçir, teslimatları commit et ve IP1 için kullanıcı onayını bekle.
 
 ### IP1 · FP32 TinyCNN
 

@@ -1,0 +1,6 @@
+{
+  "board": "Sipeed Tang Nano 9K",
+  "device": "GW1NR-LV9QN88PC6/I5",
+  "target_clock_hz": 27000000,
+  "uart": {"baud": 115200, "data_bits": 8, "parity": "none", "stop_bits": 1}
+}
