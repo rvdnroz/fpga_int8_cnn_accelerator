@@ -6,8 +6,6 @@ Bu proje, el yazısı rakamları sınıflandıran bir sinir ağını Verilog ile
 
 [Ölçümler](#performans) · [Mimari](#mimari) · [Kurulum](#kurulum) · [Kart testi](#kart-testi) · [Dosyalar](#dosyalar)
 
-[Akademik sunum için düzenlenebilir PowerPoint şekilleri](docs/figures/TinyCNN.pptx) · Özellik haritaları, RTL veri yolu ve performans karşılaştırması
-
 ## Bir rakam nasıl tanınır?
 
 Aşağıdaki örnekte giriş, MNIST test kümesinin ilk görüntüsü. Dört filtre, rakamın farklı bölgelerine tepki veriyor. Açık renkler daha yüksek etkinliği gösteriyor. Her havuzlama adımı, 2 × 2 bölgelerdeki en yüksek değerleri tutarak görüntüyü küçültüyor. Son katman kalan 200 değerden 10 skor hesaplıyor. En yüksek skor **20.903** ile **7** sınıfına ait.
