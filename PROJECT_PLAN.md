@@ -291,7 +291,7 @@ Her iş paketinin sonunda test sonucu, değişen dosyalar, kararlar ve açık so
 | IP7 | Çekirdek FSM entegrasyonu | Uçtan uca RTL inference, 100 görüntü regresyonu | Tamamlandı |
 | IP8 | Gowin ve UART entegrasyonu | CST/SDC doğrulama, P&R, ping ve paket testleri | Tamamlandı |
 | IP9 | Fiziksel V1 doğrulama | 100 görüntü, bit-exact logits ve sınıf, benchmark | Tamamlandı |
-| IP10 | V2 paralel MAC ve optimizasyon | Aynı model/vektörlerle kaynak ve latency karşılaştırması | Bekliyor |
+| IP10 | V2 paralel MAC ve optimizasyon | Aynı model/vektörlerle kaynak ve latency karşılaştırması | Tamamlandı |
 | IP11 | Dokümantasyon ve release | Tekrarlanabilir komutlar, raporlar, V1/V2 tag'leri | Bekliyor |
 | IP12 | Primer 25K portu | Yalnızca kart edinilirse CST/SDC, P&R, fiziksel test | Opsiyonel |
 
@@ -357,15 +357,15 @@ Rastgele testler sabit seed ile yeniden üretilebilir olmalı. Küçük elle hes
 
 | Alan | Mevcut durum |
 |---|---|
-| Son tamamlanan IP | IP9 |
-| Aktif IP | IP10 bekliyor |
-| Son doğrulanan platform | Tang Nano 9K, V1 tek MAC |
+| Son tamamlanan IP | IP10 |
+| Aktif IP | IP11 bekliyor |
+| Son doğrulanan platform | Tang Nano 9K, V1 ve V2 (4/8 MAC) |
 | FP32 accuracy | %97,92 (MNIST test) |
 | INT8 accuracy | %97,93 (MNIST test) |
 | RTL mismatch | IP3 0 / 77.079, IP4 INT32 çıktılarında 0 / 3.672, IP5 ReLU ve havuzlama 0 / 4.548, IP6 logit 0 / 1.000 ve sınıf 0 / 100, IP7 tam ağ 0 / 822.000 ara değer, 0 / 1.000 logit, 0 / 100 sınıf |
 | Fiziksel mismatch | 0 / 1.000 logit, 0 / 100 sınıf |
-| LUT / FF / BSRAM / DSP | Gowin P&R 1.599 / 1.067 / 7 / 5,5 DSP bloğu |
-| Core latency / throughput | 77.496 çevrim, 27 MHz ile 2,870 ms, UART dahil 12,69 görüntü/s |
+| LUT / FF / BSRAM / DSP | V1 1.599 / 1.067 / 7 / 5,5 · V2 [karşılaştırma](docs/ip10.md) |
+| Core latency / throughput | 8 MAC 21.389 çevrim, 27 MHz ile 0,792 ms, UART dahil 13,09 görüntü/s |
 | V3 kart durumu | Mevcut değil |
 
 ## 15. Tamamlanma tanımı

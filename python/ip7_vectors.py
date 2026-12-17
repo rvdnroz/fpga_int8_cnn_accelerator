@@ -5,10 +5,10 @@ from .ip5_vectors import ROOT, prepare_rom
 from .reference.int8 import infer
 
 
-def main():
-    work = ROOT / "build/ip7"
+def main(work=ROOT / "build/ip7", lanes=1):
     layers = prepare_rom(work)
     with (work / "quant_params.vh").open("w") as f:
+        print(f"localparam NUM_MAC = {lanes};", file=f)
         for i in (1, 2):
             params = layers[f"conv{i}"][2]
             print(f"localparam signed [31:0] M{i} = {params['M']};", file=f)

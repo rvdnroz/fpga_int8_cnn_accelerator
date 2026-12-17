@@ -35,11 +35,6 @@ module inference_ctrl (
     wire signed [7:0] activation, weight, pooled, relu_q;
     wire [11:0] weight_base = dense ? 324 : second ? 36 : 0;
     wire [4:0] bias_base = dense ? 12 : second ? 4 : 0;
-    weight_rom rom(
-        .clk(clk), .rd_en(mac_rd), .bias_en(bias_en),
-        .weight_addr(weight_base + weight_addr), .bias_addr(bias_base + bias_addr),
-        .weight(weight), .bias(bias)
-    );
     // Input and both pool outputs live in A. Convolution outputs live in B.
     wire write_en = !reset && (input_fire || (mac_valid && !dense) || pool_valid);
     wire [11:0] write_addr = !busy ? {2'b0,pixels} :
@@ -50,14 +45,46 @@ module inference_ctrl (
         .wr_en(write_en), .rd_addr(pooling ? pool_addr : {2'b0,act_addr}),
         .wr_addr(write_addr), .wr_data(write_data), .rd_data(activation)
     );
-    conv_engine compute(
-        .clk(clk), .reset(reset), .start(launch && !pooling),
-        .layer2(second), .dense(dense), .busy(), .done(mac_done),
-        .bias_en(bias_en), .bias_addr(bias_addr), .bias(bias),
-        .rd_en(mac_rd), .act_addr(act_addr), .weight_addr(weight_addr),
-        .activation(activation), .weight(weight), .out_valid(mac_valid),
-        .out_ready(1'b1), .out_addr(mac_index), .out_data(acc)
-    );
+    generate if (NUM_MAC == 1) begin: serial_compute
+        weight_rom rom(
+            .clk(clk), .rd_en(mac_rd), .bias_en(bias_en),
+            .weight_addr(weight_base + weight_addr), .bias_addr(bias_base + bias_addr),
+            .weight(weight), .bias(bias)
+        );
+        conv_engine compute(
+            .clk(clk), .reset(reset), .start(launch && !pooling),
+            .layer2(second), .dense(dense), .busy(), .done(mac_done),
+            .bias_en(bias_en), .bias_addr(bias_addr), .bias(bias),
+            .rd_en(mac_rd), .act_addr(act_addr), .weight_addr(weight_addr),
+            .activation(activation), .weight(weight), .out_valid(mac_valid),
+            .out_ready(1'b1), .out_addr(mac_index), .out_data(acc)
+        );
+    end else begin: parallel_compute
+        wire raw_valid, raw_done;
+        wire [11:0] raw_index;
+        wire signed [31:0] raw_acc;
+        parallel_engine #(.N(NUM_MAC)) compute(
+            .clk(clk), .reset(reset), .start(launch && !pooling),
+            .second(second), .dense(dense), .rd_en(mac_rd),
+            .act_addr(act_addr), .activation(activation), .valid(raw_valid),
+            .index(raw_index), .acc(raw_acc), .done(raw_done)
+        );
+        // Break the 8:1 mux -> requantize -> bank B critical path.
+        if (NUM_MAC == 8) begin: writeback
+            reg v, d;
+            reg [11:0] addr;
+            reg signed [31:0] value;
+            always @(posedge clk) begin
+                v <= !reset && raw_valid;
+                d <= !reset && raw_done;
+                addr <= raw_index;
+                value <= raw_acc;
+            end
+            assign {mac_valid,mac_done,mac_index,acc} = {v,d,addr,value};
+        end else begin: direct
+            assign {mac_valid,mac_done,mac_index,acc} = {raw_valid,raw_done,raw_index,raw_acc};
+        end
+    end endgenerate
     requantize rq(
         .acc(acc), .multiplier(second ? M2 : M1), .shift(second ? S2 : S1),
         .q(), .relu_q(relu_q)

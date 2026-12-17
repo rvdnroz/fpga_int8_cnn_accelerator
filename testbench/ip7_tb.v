@@ -11,6 +11,8 @@ module ip7_tb;
                        valid,ready,logits,prediction,cycles);
     integer f, frame, i, elapsed, stage, n, limit, a, q, winner;
     reg [319:0] expected;
+    integer ref_acc[0:2703], ref_q[0:2703];
+    integer width_out, expected_addr, z;
     task fail;
         begin
             $display("FAIL frame=%d phase=%d stage=%d index=%d cycles=%d acc=%d ref=%d data=%d ref=%d",
@@ -65,7 +67,7 @@ module ip7_tb;
                 start=elapsed==20;
                 iv=elapsed==21;
                 if (dut.write_en) begin
-                    if (dut.phase!==stage || dut.write_addr!==n) fail;
+                    if (dut.phase!==stage) fail;
                     case (stage)
                         1: limit=2704;
                         2: limit=676;
@@ -73,10 +75,23 @@ module ip7_tb;
                         4: limit=200;
                         default: fail;
                     endcase
-                    if (stage==1 || stage==3) begin
-                        if ($fscanf(f,"%d",a)!=1 || dut.acc!==a) fail;
+                    if (n==0) begin
+                        for (z=0;z<limit;z=z+1) begin
+                            if (stage==1 || stage==3)
+                                if ($fscanf(f,"%d",ref_acc[z])!=1) fail;
+                            if ($fscanf(f,"%d",ref_q[z])!=1) fail;
+                        end
                     end
-                    if ($fscanf(f,"%d",q)!=1 || dut.write_data!==q) fail;
+                    expected_addr=n;
+                    if (stage==1 || stage==3) begin
+                        width_out=stage==1 ? 676 : 121;
+                        z=stage==1 && dut.NUM_MAC>4 ? 4 : dut.NUM_MAC;
+                        expected_addr=(n/(width_out*z)*z+n%z)*width_out+(n/z)%width_out;
+                        a=ref_acc[expected_addr];
+                        if (dut.acc!==a) fail;
+                    end
+                    q=ref_q[expected_addr];
+                    if (dut.write_addr!==expected_addr || dut.write_data!==q) fail;
                     n=n+1;
                     if (n==limit) begin
                         stage=stage+1;

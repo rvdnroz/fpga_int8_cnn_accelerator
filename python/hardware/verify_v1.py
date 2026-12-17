@@ -1,4 +1,4 @@
-"""Run the fixed V1 regression without masking UART failures by retrying."""
+"""Run the fixed MNIST regression without masking UART failures by retrying."""
 import argparse
 import json
 from hashlib import sha256
@@ -17,7 +17,10 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("port")
     parser.add_argument("--output", default="build/ip9.json")
+    parser.add_argument("--lanes", type=int, choices=(1, 4, 8), default=1)
     args = parser.parse_args()
+    build = "ip8" if args.lanes == 1 else f"mac{args.lanes}"
+    expected_cycles = {1: 77496, 4: 26186, 8: 21389}[args.lanes]
     with np.load(ROOT / "tests/vectors/mnist100.npz") as v:
         inputs = v["input"]
         indices = v["index"]
@@ -49,8 +52,8 @@ def main():
     bad_classes = sum(int(ref["prediction"][r["frame"]] != r["prediction"]) for r in rows)
     clocks = sorted(set(r["cycles"] for r in rows))
     times = [r["ms"] for r in rows]
-    summary = dict(port=args.port, model_id=f"{identity:08x}", baud=115200,
-                   local_fs_sha256=sha256((ROOT / "build/ip8/impl/pnr/project.fs").read_bytes()).hexdigest(),
+    summary = dict(lanes=args.lanes, port=args.port, model_id=f"{identity:08x}", baud=115200,
+                   local_fs_sha256=sha256((ROOT / f"build/{build}/impl/pnr/project.fs").read_bytes()).hexdigest(),
                    received=len(rows), uart_errors=len(errors), crc_errors=client.crc_errors,
                    logit_mismatches=bad_logits, class_mismatches=bad_classes,
                    cycles=clocks, clock_hz=27000000, elapsed_s=elapsed,
@@ -59,9 +62,9 @@ def main():
     output = ROOT / args.output
     output.parent.mkdir(exist_ok=True, parents=True)
     output.write_text(json.dumps(dict(summary=summary, errors=errors, rows=rows)) + "\n")
-    if errors or client.crc_errors or bad_logits or bad_classes or clocks != [77496]:
-        raise SystemExit("IP9 failed")
-    print("IP9_PASS")
+    if errors or client.crc_errors or bad_logits or bad_classes or clocks != [expected_cycles]:
+        raise SystemExit("Board verification failed")
+    print("IP9_PASS" if args.lanes == 1 else "IP10_PASS")
 
 
 if __name__ == "__main__":

@@ -216,3 +216,18 @@ Betik sonuçları build/ip9.json içine yazar.
 - python/hardware/verify_v1.py ve scripts/ip9.ps1 eklendi.
   python/hardware/uart.py CRC hatalarını sayar. Üç istemci testi geçti.
   TODO.md ve PROJECT_PLAN.md güncellendi. Yerel sürüm etiketi v1-single-mac.
+
+## 2026-12-17 · IP10
+
+- rtl/core/parallel_engine.v, rtl/control/inference_ctrl.v, python/ip7_vectors.py,
+  python/ip10_vectors.py ve testbench/ip7_tb.v ile ortak aktivasyon ve paralel
+  ROM okuma eklendi. scripts/ip10.ps1 ile 4 ve 8 MAC için XSim ve P&R,
+  scripts/ip9.ps1 ve python/hardware/verify_v1.py ile SRAM ve COM8 testleri geçti.
+- [Ölçümler, komutlar ve zamanlama denemesi](ip10.md). results/hardware/v2_mac4.json
+  ve v2_mac8.json içindeki tüm logitler ayrıca V1 kaydıyla karşılaştırıldı.
+  IP7 tek MAC regresyonu ve `.\.venv\Scripts\python.exe -m pytest tests/python -q`
+  geçti (14 test). Gowin adres sayaçlarında genişlik uyarıları verdi.
+  Geçerli adresler ayrılan bitlere sığıyor. Genel cache/sh.log erişim uyarısı
+  sürüyor. P&R raporları ve bitstream dosyaları oluşturuldu.
+- PROJECT_PLAN.md ve TODO.md güncellendi. Önerilen commit mesajı
+  `IP10 Paralel MAC dizisini ve 4/8 MAC kart ölçümlerini ekle`.

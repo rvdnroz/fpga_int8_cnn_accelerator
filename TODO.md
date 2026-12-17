@@ -1,6 +1,6 @@
 # INT8 CNN hızlandırıcısı için yapılacaklar
 
-**IP9 tamamlandı. Sıradaki paket IP10.** [Proje planına](PROJECT_PLAN.md) göre V1 ve V2 zorunlu.
+**IP10 tamamlandı. Sıradaki paket IP11.** [Proje planına](PROJECT_PLAN.md) göre V1 ve V2 zorunlu.
 
 Her paket sonunda değişen dosyaları, komutları, test sonuçlarını, kararları ve açık sorunları `docs/development_log.md` içinde kaydet. Kabul koşullarını kontrol et ve küçük bir commit öner. Testler geçmeden sonraki donanım entegrasyonuna geçme.
 
@@ -74,10 +74,10 @@ Her paket sonunda değişen dosyaları, komutları, test sonuçlarını, kararla
 
 ### IP10 · Paralel MAC deneyleri
 
-- [ ] V1 darboğazlarını ölç. Parametrik MAC dizisi, ortak aktivasyon dağıtımı ve ağırlık belleği düzenini tasarla.
-- [ ] 4 ve 8 MAC yapılandırmalarını dene. 16 MAC’i yalnızca kaynak ve zamanlama elverirse değerlendir.
-- [ ] Her değişiklikte aynı model ve referans görüntülerle bit düzeyinde doğrulamayı tekrarla.
-- [ ] En az iki yapılandırmada gerçek kaynak kullanımını, gecikmeyi, işlem hızını ve MAC kullanım oranını karşılaştırmayı hedefle. Başarısız denemeleri belgele ve çalışan V1’i koru.
+- [x] V1 darboğazlarını ölç. Parametrik MAC dizisi, ortak aktivasyon dağıtımı ve ağırlık belleği düzenini tasarla.
+- [x] 4 ve 8 MAC yapılandırmalarını dene. 16 MAC’i yalnızca kaynak ve zamanlama elverirse değerlendir.
+- [x] Her değişiklikte aynı model ve referans görüntülerle bit düzeyinde doğrulamayı tekrarla.
+- [x] En az iki yapılandırmada gerçek kaynak kullanımını, gecikmeyi, işlem hızını ve MAC kullanım oranını karşılaştırmayı hedefle. Başarısız denemeleri belgele ve çalışan V1’i koru.
 
 ### IP11 · Dokümantasyon ve sürüm teslimi
 
