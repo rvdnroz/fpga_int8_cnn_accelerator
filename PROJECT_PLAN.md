@@ -177,7 +177,7 @@ Bank A/B arasında ping-pong uygulanır; giriş görüntüsü de bu banklardan b
 - Parametre değişikliği tek başına ölçeklenme garantisi değildir; bellek portları ve scheduling doğrulanmalıdır.
 - Önce darboğazı ölç, sonra pipeline/banking/line buffer değişikliğini yap. Her değişiklikte bit-exact regresyon tekrarlanır.
 
-## 7. UART ve host protokolü (taslak, V1 başında dondurulacak)
+## 7. UART ve host protokolü (V1, ayrıntılar docs/uart_protocol.md)
 
 ```text
 MAGIC[2] = A5 5A | VERSION[1] | CMD[1] | SEQ[2] | LEN[2] | PAYLOAD[LEN] | CRC16[2]
@@ -285,12 +285,12 @@ Her iş paketinin sonunda test sonucu, değişen dosyalar, kararlar ve açık so
 | IP1 | FP32 TinyCNN | Eğitim, checkpoint, validation/test metrikleri, seed | Tamamlandı |
 | IP2 | INT8 PTQ ve integer referans | Katman bazlı golden output, manifest, accuracy farkı | Tamamlandı |
 | IP3 | MAC ve requantization | Signed, rounding, saturation, reset/stall testleri | Tamamlandı |
-| IP4 | Conv engine | 1 ve çok kanallı convolution, adres ve sınır testleri | Bekliyor |
-| IP5 | ReLU, Pooling, bellek | Odd dimension, BSRAM davranışı, bank testleri | Bekliyor |
-| IP6 | Dense ve argmax | Logits doğrulama, eşitlik testi | Bekliyor |
-| IP7 | Çekirdek FSM entegrasyonu | Uçtan uca RTL inference, 100 görüntü regresyonu | Bekliyor |
-| IP8 | Gowin ve UART entegrasyonu | CST/SDC doğrulama, P&R, ping ve paket testleri | Bekliyor |
-| IP9 | Fiziksel V1 doğrulama | 100 görüntü, bit-exact logits ve sınıf, benchmark | Bekliyor |
+| IP4 | Conv engine | 1 ve çok kanallı convolution, adres ve sınır testleri | Tamamlandı |
+| IP5 | ReLU, Pooling, bellek | Odd dimension, BSRAM davranışı, bank testleri | Tamamlandı |
+| IP6 | Dense ve argmax | Logits doğrulama, eşitlik testi | Tamamlandı |
+| IP7 | Çekirdek FSM entegrasyonu | Uçtan uca RTL inference, 100 görüntü regresyonu | Tamamlandı |
+| IP8 | Gowin ve UART entegrasyonu | CST/SDC doğrulama, P&R, ping ve paket testleri | Tamamlandı |
+| IP9 | Fiziksel V1 doğrulama | 100 görüntü, bit-exact logits ve sınıf, benchmark | Tamamlandı |
 | IP10 | V2 paralel MAC ve optimizasyon | Aynı model/vektörlerle kaynak ve latency karşılaştırması | Bekliyor |
 | IP11 | Dokümantasyon ve release | Tekrarlanabilir komutlar, raporlar, V1/V2 tag'leri | Bekliyor |
 | IP12 | Primer 25K portu | Yalnızca kart edinilirse CST/SDC, P&R, fiziksel test | Opsiyonel |
@@ -357,15 +357,15 @@ Rastgele testler sabit seed ile yeniden üretilebilir olmalı. Küçük elle hes
 
 | Alan | Mevcut durum |
 |---|---|
-| Son tamamlanan IP | IP3 |
-| Aktif IP | IP4 bekliyor |
-| Son doğrulanan platform | Henüz yok |
+| Son tamamlanan IP | IP9 |
+| Aktif IP | IP10 bekliyor |
+| Son doğrulanan platform | Tang Nano 9K, V1 tek MAC |
 | FP32 accuracy | %97,92 (MNIST test) |
 | INT8 accuracy | %97,93 (MNIST test) |
-| RTL mismatch | IP3 birim testlerinde 0 / 77.079, tam ağ ölçülmedi |
-| Fiziksel mismatch | Ölçülmedi |
-| LUT / FF / BSRAM / DSP | Ölçülmedi |
-| Core latency / throughput | Ölçülmedi |
+| RTL mismatch | IP3 0 / 77.079, IP4 INT32 çıktılarında 0 / 3.672, IP5 ReLU ve havuzlama 0 / 4.548, IP6 logit 0 / 1.000 ve sınıf 0 / 100, IP7 tam ağ 0 / 822.000 ara değer, 0 / 1.000 logit, 0 / 100 sınıf |
+| Fiziksel mismatch | 0 / 1.000 logit, 0 / 100 sınıf |
+| LUT / FF / BSRAM / DSP | Gowin P&R 1.599 / 1.067 / 7 / 5,5 DSP bloğu |
+| Core latency / throughput | 77.496 çevrim, 27 MHz ile 2,870 ms, UART dahil 12,69 görüntü/s |
 | V3 kart durumu | Mevcut değil |
 
 ## 15. Tamamlanma tanımı

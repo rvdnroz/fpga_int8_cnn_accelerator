@@ -61,3 +61,16 @@ Dense çıkışında ortak INT32 logits kullanılabilir (tek ağırlık ve aktiv
 - INT8 dosyalar two's complement; INT32 ve metadata çok byte'lı alanları little-endian.
 - Export manifest: model sürümü, tensor boyutları, dtype, scale, M/S, offset, checksum, dosya uzunlukları.
 - Simülasyon için `$readmemh` dosyaları; FPGA ROM/BSRAM initialization akışı Gowin üzerinde ayrı doğrulanır.
+
+### IP7 çekirdek arayüzü
+
+- Senkron aktif yüksek reset işlemi iptal eder. Yeni görüntü baştan yüklenir.
+- 784 adet önceden nicemlenmiş INT8 piksel CHW sırasında in_valid ve in_ready
+  birlikte yüksekken kabul edilir. Son pikselden sonraki çevrimde veya daha
+  sonra start bir çevrim sürülür. Eksik girişte veya busy sırasında start
+  bir çevrim error üretir. Mevcut giriş veya işlem korunur.
+- cycles kabul kenarında sıfırlanır. Sonucun hazır olduğu done kenarına
+  kadar geçen çevrimleri sayar. Giriş ve çıkış beklemeleri hariçtir.
+- done bir çevrim sürer. out_valid ve out_ready aynı kenarda yüksek olana
+  kadar busy ve out_valid yüksek kalır, prediction, logits ve cycles korunur.
+  Sınıf k için işaretli INT32 logit, logits[32*k +: 32] alanındadır.
